@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAZE — вход</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <h1>MAZE</h1>
+    <p>Уютное место для друзей, музыки, видео и игр.</p>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <div class="forms">
+      <form method="post" action="/login">
+        <h2>Вход</h2>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Пароль" required>
+        <button>Войти</button>
+      </form>
+      <form method="post" action="/register">
+        <h2>Регистрация</h2>
+        <input name="name" placeholder="Имя" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Пароль" required>
+        <button>Создать аккаунт</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

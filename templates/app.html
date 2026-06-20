@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAZE</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <h1>MAZE</h1>
+    <button onclick="showSection('home')">🏠 Главная</button>
+    <button onclick="showSection('friends')">👥 Друзья</button>
+    <button onclick="showSection('chat')">💬 Сообщения</button>
+    <button onclick="showSection('music')">🎵 Музыка</button>
+    <button onclick="showSection('videos')">🎬 Видео</button>
+    <button onclick="showSection('games')">🎮 Игры</button>
+    <button onclick="showSection('stickers')">😊 Стикеры</button>
+    <button onclick="showSection('settings')">⚙ Настройки</button>
+    <a class="logout" href="/logout">Выйти</a>
+  </aside>
+
+  <main class="content">
+    <section id="home" class="panel active">
+      <h2>Привет, {{ user.name }}!</h2>
+      <div class="card"><b>Рекомендации</b><p>Добавь друзей, загрузи музыку или видео, начни переписку.</p></div>
+      <div class="card"><b>Уведомления</b><p id="notice">Пока новых уведомлений нет.</p></div>
+    </section>
+
+    <section id="friends" class="panel">
+      <h2>Друзья</h2>
+      <form id="addFriendForm" class="inline-form">
+        <input name="friend_email" placeholder="Email друга" required>
+        <button>Добавить</button>
+      </form>
+      <div id="friendsList" class="list"></div>
+    </section>
+
+    <section id="chat" class="panel">
+      <h2>Сообщения</h2>
+      <div class="chat-layout">
+        <div class="friends-box" id="chatFriends"></div>
+        <div class="chat-box">
+          <div id="chatTitle">Выбери друга слева</div>
+          <div id="messages" class="messages"></div>
+          <form id="messageForm" class="message-form">
+            <input type="hidden" name="receiver_id" id="receiverId">
+            <input name="text" placeholder="Напиши сообщение...">
+            <input name="media" type="file" accept="image/*,video/*">
+            <button>Отправить</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="music" class="panel">
+      <h2>Музыка</h2>
+      <form id="musicForm" class="inline-form">
+        <input name="title" placeholder="Название" required>
+        <input name="comment" placeholder="Комментарий">
+        <input name="file" type="file" accept="audio/*">
+        <button>Добавить</button>
+      </form>
+      <div id="musicList" class="list"></div>
+    </section>
+
+    <section id="videos" class="panel">
+      <h2>Видео</h2>
+      <form id="videoForm" class="inline-form">
+        <input name="title" placeholder="Название" required>
+        <input name="comment" placeholder="Комментарий">
+        <input name="file" type="file" accept="video/*">
+        <button>Добавить</button>
+      </form>
+      <div id="videoList" class="list"></div>
+    </section>
+
+    <section id="games" class="panel">
+      <h2>Игры</h2>
+      <div class="grid">
+        <div class="card">💣 Сапёр<br><small>Демо-раздел</small></div>
+        <div class="card">🛡 Танчики<br><small>Демо-раздел</small></div>
+        <div class="card">♟ Шахматы<br><small>Демо-раздел</small></div>
+        <div class="card">🀄 Маджонг<br><small>Демо-раздел</small></div>
+        <div class="card">⚫ Шашки<br><small>Демо-раздел</small></div>
+      </div>
+    </section>
+
+    <section id="stickers" class="panel">
+      <h2>Стикеры</h2>
+      <div class="stickers">😊 🐱 🌿 ☕ ⭐ 🎵 🎬 💬</div>
+    </section>
+
+    <section id="settings" class="panel">
+      <h2>Настройки</h2>
+      <div class="card">Email: {{ user.email }}</div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
